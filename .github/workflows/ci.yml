@@ -76,6 +76,15 @@ jobs:
         with:
           name: bhojanaloy-desktop-jar
           path: target/bhojanaloy-desktop.jar
+      - name: Keep the JUnit reports for the portfolio count
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-desktop-${{ strategy.job-index }}
+          path: |
+            **/target/surefire-reports/*.xml
+            **/target/failsafe-reports/*.xml
+          if-no-files-found: ignore
 
   webapp:
     name: Web demo (Spring Boot) - API tests, live smoke test
@@ -138,3 +147,20 @@ jobs:
             webapp/target/surefire-reports
             webapp/target/failsafe-reports
           if-no-files-found: ignore
+      - name: Keep the JUnit reports for the portfolio count
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-webapp-${{ strategy.job-index }}
+          path: |
+            **/target/surefire-reports/*.xml
+            **/target/failsafe-reports/*.xml
+          if-no-files-found: ignore
+
+  # Counts the tests above from their JUnit reports and publishes portfolio-stats.json, which keeps the
+  # portfolio (rbchy.github.io/rbchy, the resume, github.com/rbchy) up to date. Never turns CI red.
+  portfolio-stats:
+    needs: [desktop, webapp]
+    permissions:
+      contents: write
+    uses: rbchy/rbchy/.github/workflows/portfolio-stats.yml@main
