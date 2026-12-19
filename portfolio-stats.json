@@ -1,0 +1,8 @@
+{
+  "name": "BhojanAloy-Food-Coffee-Shop-POS-System",
+  "tests": 76,
+  "result": "76 / 76",
+  "passed": 76,
+  "skipped": 0,
+  "counted_from": "JUnit reports of the latest green CI run on the default branch"
+}
